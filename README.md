@@ -1,73 +1,227 @@
-# Welcome to your Lovable project
+# Hookline - API Client Completo
 
-## Project info
+Hookline é um cliente HTTP completo e moderno, similar ao Postman e Insomnia, mas com funcionalidades avançadas e interface intuitiva. Desenvolvido com React, TypeScript e armazenamento local.
 
-**URL**: https://lovable.dev/projects/2f1dbf77-b3a5-47c1-bb1e-8abbe92951cc
+## 🚀 Funcionalidades Implementadas
 
-## How can I edit this code?
+### 1. Gerenciamento de Requests HTTP
 
-There are several ways of editing your application.
+- ✅ Suporte completo a métodos HTTP: GET, POST, PUT, DELETE, PATCH, HEAD, OPTIONS
+- ✅ Headers personalizados com habilitação/desabilitação individual
+- ✅ Parâmetros de query com habilitação/desabilitação
+- ✅ Múltiplos tipos de body:
+  - JSON
+  - Form Data
+  - x-www-form-urlencoded
+  - Raw
+- ✅ Autenticação completa:
+  - Basic Auth
+  - Bearer Token
+  - API Key (Header ou Query)
+  - OAuth 2.0
+- ✅ Scripts pré e pós-request (JavaScript)
+- ✅ Histórico de execuções com re-execução
+- ✅ Duplicação de requests
+- ✅ Edição em tempo real com auto-save
 
-**Use Lovable**
+### 2. Coleções e Organização
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/2f1dbf77-b3a5-47c1-bb1e-8abbe92951cc) and start prompting.
+- ✅ Criação de coleções e subcoleções
+- ✅ Organização hierárquica de requests
+- ✅ Busca de requests e coleções
+- ✅ Visualização em árvore expansível
+- ✅ Exportar/Importar coleções em JSON
+- ✅ Gerenciamento de requests não organizados
 
-Changes made via Lovable will be committed automatically to this repo.
+### 3. Variáveis e Ambientes
 
-**Use your preferred IDE**
+- ✅ Variáveis globais
+- ✅ Variáveis de ambiente
+- ✅ Variáveis de coleção
+- ✅ Substituição automática de variáveis no formato `{{variable}}`
+- ✅ Múltiplos ambientes com ativação/desativação
+- ✅ Gerenciamento visual de variáveis
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### 4. Visualização de Respostas
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- ✅ Visualização formatada de respostas
+- ✅ Syntax highlighting para JSON e XML
+- ✅ Suporte a múltiplos formatos: JSON, Text, XML, HTML
+- ✅ Visualização de headers de resposta
+- ✅ Informações de status, tempo e tamanho
+- ✅ Cópia e download de respostas
+- ✅ Badges coloridos por status HTTP
 
-Follow these steps:
+### 5. Histórico e Re-execução
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+- ✅ Histórico completo de todas as execuções
+- ✅ Filtro por request específico
+- ✅ Re-execução de requests do histórico
+- ✅ Informações detalhadas de cada execução
+- ✅ Limpeza de histórico
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### 6. Configurações do Usuário
 
-# Step 3: Install the necessary dependencies.
-npm i
+- ✅ Tema claro/escuro/sistema
+- ✅ Configuração de timeout de requests
+- ✅ Configuração de retries automáticos
+- ✅ Configuração de proxy (com autenticação)
+- ✅ Opção de seguir redirects
+- ✅ Validação de SSL configurável
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+### 7. Persistência de Dados
+
+- ✅ Armazenamento local com IndexedDB
+- ✅ Persistência automática de todas as alterações
+- ✅ Exportação completa de dados
+- ✅ Importação de dados (merge)
+- ✅ Backup e restauração
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Frontend**: React 18 + TypeScript
+- **Build Tool**: Vite
+- **UI Components**: shadcn/ui + Radix UI
+- **Styling**: Tailwind CSS
+- **State Management**: Zustand
+- **Storage**: IndexedDB (nativo do navegador)
+- **HTTP Client**: Fetch API nativo
+- **Icons**: Lucide React
+- **Date Formatting**: date-fns
+- **Notifications**: Sonner
+
+## 📦 Instalação
+
+```bash
+# Clone o repositório
+git clone <seu-repositorio>
+
+# Instale as dependências
+npm install
+
+# Inicie o servidor de desenvolvimento
 npm run dev
+
+# Build para produção
+npm run build
 ```
 
-**Edit a file directly in GitHub**
+## 🎯 Como Usar
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Criar um Request
 
-**Use GitHub Codespaces**
+1. Clique no botão "+" na sidebar para criar um novo request
+2. Preencha o nome, método HTTP e URL
+3. Configure headers, body, params e autenticação nas abas
+4. Clique em "Send" para executar
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Criar uma Coleção
 
-## What technologies are used for this project?
+1. Clique no ícone de pasta na sidebar
+2. Dê um nome à coleção
+3. Arraste requests para dentro da coleção (ou adicione manualmente)
 
-This project is built with:
+### Configurar Variáveis
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+1. Clique no botão "Environment" no header
+2. Crie ou selecione um ambiente
+3. Adicione variáveis com chave e valor
+4. Use `{{variableName}}` nos requests para substituição automática
 
-## How can I deploy this project?
+### Scripts Pré/Pós-request
 
-Simply open [Lovable](https://lovable.dev/projects/2f1dbf77-b3a5-47c1-bb1e-8abbe92951cc) and click on Share -> Publish.
+1. Vá para a aba "Scripts" no editor de request
+2. Habilite e escreva código JavaScript
+3. Use o contexto disponível:
+   - `request`: Objeto do request
+   - `environment`: Ambiente ativo
+   - `variables`: Objeto com todas as variáveis
 
-## Can I connect a custom domain to my Lovable project?
+### Exportar/Importar
 
-Yes, you can!
+1. Clique em "Export/Import" no header
+2. Para exportar: Clique em "Export All Data" e baixe o JSON
+3. Para importar: Cole o JSON ou selecione um arquivo
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## 📁 Estrutura do Projeto
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```
+src/
+├── components/          # Componentes React
+│   ├── RequestEditor.tsx      # Editor completo de requests
+│   ├── RequestSidebar.tsx     # Sidebar com coleções e requests
+│   ├── ResponseViewer.tsx     # Visualizador de respostas
+│   ├── SettingsDialog.tsx     # Configurações do usuário
+│   ├── EnvironmentManager.tsx  # Gerenciador de ambientes
+│   ├── HistoryViewer.tsx      # Visualizador de histórico
+│   ├── ExportImportDialog.tsx # Exportar/Importar dados
+│   └── ui/                    # Componentes UI (shadcn)
+├── lib/                # Utilitários e lógica
+│   ├── storage.ts            # Sistema de persistência IndexedDB
+│   ├── variableResolver.ts   # Resolução de variáveis
+│   └── requestExecutor.ts    # Executor de requests HTTP
+├── store/              # Gerenciamento de estado
+│   └── useAppStore.ts        # Store Zustand global
+├── types/              # Definições TypeScript
+│   └── index.ts              # Tipos principais
+└── pages/              # Páginas
+    └── Index.tsx             # Página principal
+```
+
+## 🔧 Configurações Avançadas
+
+### Variáveis de Ambiente
+
+As variáveis são resolvidas na seguinte ordem de precedência:
+1. Variáveis de coleção
+2. Variáveis de ambiente ativo
+3. Variáveis globais
+
+### Autenticação OAuth 2.0
+
+O OAuth 2.0 suporta os seguintes grant types:
+- Client Credentials
+- Authorization Code
+- Password
+
+### Scripts
+
+Os scripts pré e pós-request têm acesso a:
+- `request`: Objeto completo do request (pode ser modificado)
+- `environment`: Ambiente ativo
+- `variables`: Objeto com todas as variáveis disponíveis
+- `response`: (apenas pós-request) Objeto da resposta
+
+## 🚀 Deploy
+
+O projeto pode ser deployado em qualquer plataforma que suporte aplicações React estáticas:
+
+- **Vercel**: Conecte o repositório e faça deploy automático
+- **Netlify**: Arraste a pasta `dist` após `npm run build`
+- **GitHub Pages**: Configure o workflow de deploy
+- **Qualquer servidor estático**: Sirva a pasta `dist`
+
+## 📝 Notas Importantes
+
+- Todos os dados são armazenados localmente no navegador (IndexedDB)
+- Não há backend necessário - tudo roda no cliente
+- Os dados não são sincronizados entre dispositivos (por enquanto)
+- Para produção, considere adicionar autenticação e sincronização em nuvem
+
+## 🎨 Personalização
+
+O tema pode ser personalizado editando:
+- `src/index.css`: Variáveis CSS para cores
+- `tailwind.config.ts`: Configuração do Tailwind
+
+## 📄 Licença
+
+Este projeto é open source e está disponível sob a licença MIT.
+
+## 🤝 Contribuindo
+
+Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou pull requests.
+
+---
+
+**Desenvolvido com ❤️ usando React, TypeScript e as melhores práticas de desenvolvimento web moderno.**
