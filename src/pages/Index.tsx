@@ -1,8 +1,3 @@
-/**
- * Página principal do Hookline
- * Integra todos os componentes e gerencia o estado da aplicação
- */
-
 import { useEffect, useState } from "react";
 import { RequestSidebar } from "@/components/RequestSidebar";
 import { RequestEditor } from "@/components/RequestEditor";
@@ -19,12 +14,10 @@ const Index = () => {
   const { loadData, activeRequestId, requests, isLoading } = useAppStore();
   const [response, setResponse] = useState<HttpResponse | undefined>();
 
-  // Carrega dados do IndexedDB ao montar
   useEffect(() => {
     loadData();
   }, [loadData]);
 
-  // Cria um request inicial se não houver nenhum
   useEffect(() => {
     if (!isLoading && requests.length === 0) {
       useAppStore.getState().addRequest({
@@ -62,14 +55,12 @@ const Index = () => {
     <div className="flex h-screen bg-background overflow-hidden">
       <RequestSidebar />
       <div className="flex-1 flex flex-col">
-        {/* Header com controles */}
         <div className="h-12 border-b border-border bg-card flex items-center justify-end gap-2 px-4">
           <HistoryViewer />
           <EnvironmentManager />
           <ExportImportDialog />
           <SettingsDialog />
         </div>
-        {/* Área principal */}
         <div className="flex-1 flex overflow-hidden">
           {activeRequestId ? (
             <RequestEditor requestId={activeRequestId} onResponse={handleResponse} />

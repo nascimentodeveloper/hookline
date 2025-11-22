@@ -1,8 +1,3 @@
-/**
- * Dialog para Exportar/Importar Coleções
- * Permite exportar e importar dados em formato JSON
- */
-
 import { useState } from "react";
 import { Download, Upload } from "lucide-react";
 import {
@@ -32,7 +27,6 @@ export const ExportImportDialog = () => {
       const json = JSON.stringify(data, null, 2);
       setExportDataJson(json);
 
-      // Também permite download
       const blob = new Blob([json], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -52,7 +46,6 @@ export const ExportImportDialog = () => {
       const data = JSON.parse(importDataJson);
       await importData(data);
       
-      // Recarrega dados
       await useAppStore.getState().loadData();
       
       setImportDataJson("");
@@ -72,7 +65,6 @@ export const ExportImportDialog = () => {
       const data = JSON.parse(text);
       await importData(data);
       
-      // Recarrega dados
       await useAppStore.getState().loadData();
       
       setOpen(false);

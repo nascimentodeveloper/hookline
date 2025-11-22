@@ -1,8 +1,3 @@
-/**
- * Sidebar de Requests e Coleções
- * Suporta organização hierárquica, drag and drop, busca e gerenciamento
- */
-
 import { useState, useMemo } from "react";
 import {
   Plus,
@@ -100,7 +95,6 @@ export const RequestSidebar = () => {
   } | null>(null);
   const [newName, setNewName] = useState("");
 
-  // Filtra requests e coleções baseado na busca
   const filteredRequests = useMemo(() => {
     if (!searchQuery) return requests;
     const query = searchQuery.toLowerCase();
@@ -118,7 +112,6 @@ export const RequestSidebar = () => {
     return collections.filter((c) => c.name.toLowerCase().includes(query));
   }, [collections, searchQuery]);
 
-  // Organiza coleções hierarquicamente
   const rootCollections = useMemo(() => {
     return filteredCollections.filter((c) => !c.parentId);
   }, [filteredCollections]);
@@ -244,7 +237,6 @@ export const RequestSidebar = () => {
   };
 
   const moveRequestToCollection = async (requestId: string, targetCollectionId?: string, showToast = true) => {
-    // Remove from all collections first
     const memberships = collections.filter((collection) => collection.requestIds.includes(requestId));
     await Promise.all(
       memberships.map((collection) => removeRequestFromCollection(requestId, collection.id))
@@ -428,7 +420,6 @@ export const RequestSidebar = () => {
     );
   };
 
-  // Requests sem coleção
   const requestsWithoutCollection = useMemo(() => {
     const allRequestIdsInCollections = new Set(
       collections.flatMap((c) => c.requestIds)

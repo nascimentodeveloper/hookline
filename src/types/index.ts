@@ -1,18 +1,8 @@
-/**
- * Tipos principais do Hookline
- * Define todas as estruturas de dados usadas no aplicativo
- */
-
-// Métodos HTTP suportados
 export type HttpMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH" | "HEAD" | "OPTIONS";
 
-// Tipos de corpo de requisição
 export type BodyType = "json" | "form-data" | "x-www-form-urlencoded" | "raw" | "none";
 
-// Tipos de autenticação
 export type AuthType = "none" | "basic" | "bearer" | "oauth2" | "api-key";
-
-// Configuração de autenticação
 export interface AuthConfig {
   type: AuthType;
   basic?: {
@@ -40,7 +30,6 @@ export interface AuthConfig {
   };
 }
 
-// Header HTTP
 export interface Header {
   id: string;
   key: string;
@@ -48,7 +37,6 @@ export interface Header {
   enabled: boolean;
 }
 
-// Parâmetro de query
 export interface QueryParam {
   id: string;
   key: string;
@@ -56,7 +44,6 @@ export interface QueryParam {
   enabled: boolean;
 }
 
-// Item de FormData
 export interface FormDataItem {
   id: string;
   key: string;
@@ -65,13 +52,11 @@ export interface FormDataItem {
   enabled: boolean;
 }
 
-// Script pré ou pós-request
 export interface RequestScript {
   enabled: boolean;
   code: string;
 }
 
-// Request HTTP completo
 export interface HttpRequest {
   id: string;
   name: string;
@@ -80,7 +65,7 @@ export interface HttpRequest {
   headers: Header[];
   queryParams: QueryParam[];
   bodyType: BodyType;
-  body: string; // JSON string, form data string, etc
+  body: string;
   formData: FormDataItem[];
   auth: AuthConfig;
   preRequestScript: RequestScript;
@@ -91,7 +76,6 @@ export interface HttpRequest {
   updatedAt: number;
 }
 
-// Resposta HTTP
 export interface HttpResponse {
   id: string;
   requestId: string;
@@ -104,7 +88,6 @@ export interface HttpResponse {
   timestamp: number;
 }
 
-// Histórico de execução
 export interface RequestHistory {
   id: string;
   requestId: string;
@@ -112,7 +95,6 @@ export interface RequestHistory {
   executedAt: number;
 }
 
-// Variável de ambiente ou coleção
 export interface Variable {
   id: string;
   key: string;
@@ -123,7 +105,6 @@ export interface Variable {
   collectionId?: string;
 }
 
-// Ambiente (conjunto de variáveis)
 export interface Environment {
   id: string;
   name: string;
@@ -133,23 +114,21 @@ export interface Environment {
   updatedAt: number;
 }
 
-// Coleção de requests
 export interface Collection {
   id: string;
   name: string;
   description?: string;
-  parentId?: string; // Para subcoleções
+  parentId?: string;
   requestIds: string[];
-  collectionIds: string[]; // IDs de subcoleções
+  collectionIds: string[];
   variables: Variable[];
   createdAt: number;
   updatedAt: number;
 }
 
-// Configurações do usuário
 export interface UserSettings {
   theme: "light" | "dark" | "system";
-  timeout: number; // em milissegundos
+  timeout: number;
   retries: number;
   proxy?: {
     enabled: boolean;
@@ -162,7 +141,6 @@ export interface UserSettings {
   validateSSL: boolean;
 }
 
-// Estado completo da aplicação
 export interface AppState {
   requests: HttpRequest[];
   collections: Collection[];

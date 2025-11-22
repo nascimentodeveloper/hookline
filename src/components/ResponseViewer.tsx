@@ -29,7 +29,6 @@ export const ResponseViewer = ({ response }: ResponseViewerProps) => {
     const body = response.body;
     const contentType = response.headers?.["content-type"] || "";
 
-    // Detecta tipo de conteúdo
     if (contentType.includes("application/json") || body.trim().startsWith("{")) {
       try {
         const parsed = JSON.parse(body);
@@ -86,7 +85,6 @@ export const ResponseViewer = ({ response }: ResponseViewerProps) => {
     return `${(ms / 1000).toFixed(2)}s`;
   };
 
-  // Syntax highlighting simples (sem biblioteca externa por enquanto)
   const highlightJson = (json: string) => {
     return json
       .replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, (match) => {

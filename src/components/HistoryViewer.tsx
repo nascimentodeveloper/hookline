@@ -1,8 +1,3 @@
-/**
- * Visualizador de Histórico de Requests
- * Mostra histórico de execuções e permite re-executar
- */
-
 import { useState } from "react";
 import { Clock, Play, Trash2 } from "lucide-react";
 import {

@@ -1,20 +1,11 @@
-/**
- * Executor de requests HTTP
- * Executa requests com suporte a variáveis, scripts e diferentes tipos de body
- */
-
 import { HttpRequest, HttpResponse, AuthConfig, UserSettings } from "@/types";
 import { resolveVariables, getAllVariables } from "./variableResolver";
 import { Environment, Collection } from "@/types";
 
-/**
- * Executa um script JavaScript em um contexto isolado
- */
 function executeScript(code: string, context: Record<string, any>): any {
   if (!code || !code.trim()) return;
 
   try {
-    // Cria um contexto isolado para o script
     const scriptContext = {
       ...context,
       console: {
@@ -24,7 +15,6 @@ function executeScript(code: string, context: Record<string, any>): any {
       },
     };
 
-    // Cria função com o código do script
     const func = new Function(
       ...Object.keys(scriptContext),
       `
@@ -44,9 +34,6 @@ function executeScript(code: string, context: Record<string, any>): any {
   }
 }
 
-/**
- * Aplica autenticação ao request
- */
 function applyAuth(
   request: RequestInit,
   auth: AuthConfig,
@@ -70,9 +57,7 @@ function applyAuth(
     if (auth.apiKey.location === "header") {
       headers.set(key, value);
     }
-    // Query params serão adicionados na URL
   } else if (auth.type === "oauth2" && auth.oauth2) {
-    // OAuth2 requer token de acesso
     if (auth.oauth2.accessToken) {
       const token = resolveVariables(auth.oauth2.accessToken, variables);
       headers.set("Authorization", `Bearer ${token}`);
@@ -85,9 +70,6 @@ function applyAuth(
   };
 }
 
-/**
- * Prepara o body da requisição
- */
 function prepareBody(
   bodyType: string,
   body: string,
@@ -103,12 +85,10 @@ function prepareBody(
 
   if (bodyType === "json") {
     try {
-      // Tenta fazer parse do JSON para validar
       JSON.parse(resolvedBody);
       headers["Content-Type"] = "application/json";
       return { body: resolvedBody, headers };
     } catch {
-      // Se não for JSON válido, retorna como texto
       headers["Content-Type"] = "application/json";
       return { body: resolvedBody, headers };
     }
@@ -141,17 +121,12 @@ function prepareBody(
           formDataObj.append(key, resolveVariables(item.value, variables));
         }
       });
-    // Não definir Content-Type para FormData, o browser faz isso automaticamente
     return { body: formDataObj };
   }
 
-  // Raw body
   return { body: resolvedBody };
 }
 
-/**
- * Executa um request HTTP
- */
 export async function executeRequest(
   request: HttpRequest,
   settings: UserSettings,
@@ -161,10 +136,8 @@ export async function executeRequest(
 ): Promise<HttpResponse> {
   const startTime = performance.now();
 
-  // Obtém todas as variáveis disponíveis
   const variables = getAllVariables(activeEnvironment, activeCollection, allEnvironments);
 
-  // Contexto para scripts
   const scriptContext: Record<string, any> = {
     request: {
       method: request.method,
@@ -179,11 +152,9 @@ export async function executeRequest(
     }, {} as Record<string, string>),
   };
 
-  // Executa script pré-request
   if (request.preRequestScript.enabled && request.preRequestScript.code) {
     try {
       executeScript(request.preRequestScript.code, scriptContext);
-      // Script pode modificar o request através do contexto
       if (scriptContext.request) {
         Object.assign(request, scriptContext.request);
       }
@@ -192,10 +163,8 @@ export async function executeRequest(
     }
   }
 
-  // Resolve variáveis na URL
   let url = resolveVariables(request.url, variables);
 
-  // Adiciona query params
   const queryParams = request.queryParams
     .filter((p) => p.enabled && p.key)
     .map((p) => {
@@ -204,7 +173,6 @@ export async function executeRequest(
       return `${encodeURIComponent(key)}=${encodeURIComponent(value)}`;
     });
 
-  // Adiciona API Key como query param se necessário
   if (request.auth.type === "api-key" && request.auth.apiKey?.location === "query") {
     const key = resolveVariables(request.auth.apiKey.key, variables);
     const value = resolveVariables(request.auth.apiKey.value, variables);
@@ -216,7 +184,6 @@ export async function executeRequest(
     url = `${url}${separator}${queryParams.join("&")}`;
   }
 
-  // Prepara headers
   const headers = new Headers();
   request.headers
     .filter((h) => h.enabled && h.key)
@@ -226,7 +193,6 @@ export async function executeRequest(
       headers.set(key, value);
     });
 
-  // Prepara body
   const { body: requestBody, headers: bodyHeaders } = prepareBody(
     request.bodyType,
     request.body,
@@ -234,14 +200,12 @@ export async function executeRequest(
     variables
   );
 
-  // Mescla headers do body
   if (bodyHeaders) {
     Object.entries(bodyHeaders).forEach(([key, value]) => {
       headers.set(key, value as string);
     });
   }
 
-  // Prepara configuração do fetch
   const fetchOptions: RequestInit = {
     method: request.method,
     headers,
@@ -249,25 +213,20 @@ export async function executeRequest(
     redirect: settings.followRedirects ? "follow" : "manual",
   };
 
-  // Aplica autenticação
   const finalOptions = applyAuth(fetchOptions, request.auth, variables);
 
-  // Configura timeout
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), settings.timeout);
   finalOptions.signal = controller.signal;
 
   try {
-    // Executa o request
     const response = await fetch(url, finalOptions);
     clearTimeout(timeoutId);
 
-    // Lê o body da resposta
     const responseText = await response.text();
     const endTime = performance.now();
     const time = Math.round(endTime - startTime);
 
-    // Converte headers para objeto
     const responseHeaders: Record<string, string> = {};
     response.headers.forEach((value, key) => {
       responseHeaders[key] = value;
@@ -285,7 +244,6 @@ export async function executeRequest(
       timestamp: Date.now(),
     };
 
-    // Executa script pós-request
     if (request.postRequestScript.enabled && request.postRequestScript.code) {
       try {
         const postContext = {

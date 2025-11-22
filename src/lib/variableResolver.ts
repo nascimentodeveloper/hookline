@@ -1,26 +1,14 @@
-/**
- * Sistema de resolução de variáveis
- * Substitui variáveis {{variable}} por valores reais
- */
-
 import { Variable, Environment, Collection } from "@/types";
 
-/**
- * Resolve variáveis em uma string
- * Suporta sintaxe {{variable}} ou {{variable.key}}
- */
 export function resolveVariables(
   text: string,
   variables: Variable[]
 ): string {
   if (!text) return text;
 
-  // Filtra apenas variáveis habilitadas
   const enabledVars = variables.filter((v) => v.enabled);
-
   let resolved = text;
 
-  // Substitui variáveis no formato {{variable}}
   enabledVars.forEach((variable) => {
     const regex = new RegExp(`\\{\\{${variable.key}\\}\\}`, "g");
     resolved = resolved.replace(regex, variable.value);
@@ -29,9 +17,6 @@ export function resolveVariables(
   return resolved;
 }
 
-/**
- * Obtém todas as variáveis disponíveis considerando escopo
- */
 export function getAllVariables(
   activeEnvironment?: Environment,
   activeCollection?: Collection,
@@ -39,18 +24,15 @@ export function getAllVariables(
 ): Variable[] {
   const variables: Variable[] = [];
 
-  // Variáveis globais (do ambiente "Global" se existir)
   const globalEnv = allEnvironments.find((e) => e.name === "Global");
   if (globalEnv) {
     variables.push(...globalEnv.variables);
   }
 
-  // Variáveis do ambiente ativo
   if (activeEnvironment) {
     variables.push(...activeEnvironment.variables);
   }
 
-  // Variáveis da coleção ativa
   if (activeCollection) {
     variables.push(...activeCollection.variables);
   }
@@ -58,9 +40,6 @@ export function getAllVariables(
   return variables;
 }
 
-/**
- * Resolve variáveis em um objeto (recursivo)
- */
 export function resolveVariablesInObject<T extends Record<string, any>>(
   obj: T,
   variables: Variable[]

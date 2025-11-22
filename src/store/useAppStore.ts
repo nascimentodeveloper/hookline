@@ -1,8 +1,3 @@
-/**
- * Store global do Hookline usando Zustand
- * Gerencia todo o estado da aplicação e sincroniza com IndexedDB
- */
-
 import { create } from "zustand";
 import {
   HttpRequest,
@@ -22,7 +17,6 @@ import {
 } from "@/lib/storage";
 
 interface AppStore {
-  // Estado
   requests: HttpRequest[];
   collections: Collection[];
   environments: Environment[];
@@ -33,14 +27,12 @@ interface AppStore {
   activeCollectionId?: string;
   isLoading: boolean;
 
-  // Actions - Requests
   addRequest: (request: Omit<HttpRequest, "id" | "createdAt" | "updatedAt">) => Promise<string>;
   updateRequest: (id: string, updates: Partial<HttpRequest>) => Promise<void>;
   deleteRequest: (id: string) => Promise<void>;
   duplicateRequest: (id: string) => Promise<void>;
   setActiveRequest: (id: string | undefined) => void;
 
-  // Actions - Collections
   addCollection: (collection: Omit<Collection, "id" | "createdAt" | "updatedAt">) => Promise<string>;
   updateCollection: (id: string, updates: Partial<Collection>) => Promise<void>;
   deleteCollection: (id: string) => Promise<void>;
@@ -48,7 +40,6 @@ interface AppStore {
   removeRequestFromCollection: (requestId: string, collectionId: string) => Promise<void>;
   setActiveCollection: (id: string | undefined) => void;
 
-  // Actions - Environments
   addEnvironment: (environment: Omit<Environment, "id" | "createdAt" | "updatedAt">) => Promise<void>;
   updateEnvironment: (id: string, updates: Partial<Environment>) => Promise<void>;
   deleteEnvironment: (id: string) => Promise<void>;
@@ -57,27 +48,22 @@ interface AppStore {
   updateVariable: (id: string, updates: Partial<Variable>) => Promise<void>;
   deleteVariable: (id: string) => Promise<void>;
 
-  // Actions - History
   addHistory: (history: Omit<RequestHistory, "id">) => Promise<void>;
   clearHistory: () => Promise<void>;
   getHistoryByRequest: (requestId: string) => RequestHistory[];
 
-  // Actions - Settings
   updateSettings: (updates: Partial<UserSettings>) => Promise<void>;
 
-  // Actions - Load/Save
   loadData: () => Promise<void>;
   saveRequest: (request: HttpRequest) => Promise<void>;
   saveCollection: (collection: Collection) => Promise<void>;
 }
 
-// Gera ID único
 function generateId(): string {
   return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 }
 
 export const useAppStore = create<AppStore>()((set, get) => ({
-      // Estado inicial
       requests: [],
       collections: [],
       environments: [],
@@ -85,7 +71,6 @@ export const useAppStore = create<AppStore>()((set, get) => ({
       settings: getDefaultSettings(),
       isLoading: true,
 
-      // Load data from IndexedDB
       loadData: async () => {
         set({ isLoading: true });
         try {
@@ -114,7 +99,6 @@ export const useAppStore = create<AppStore>()((set, get) => ({
         }
       },
 
-      // Requests
       addRequest: async (requestData) => {
         const now = Date.now();
         const request: HttpRequest = {
@@ -279,7 +263,6 @@ export const useAppStore = create<AppStore>()((set, get) => ({
         }));
       },
 
-      // Environments
       addEnvironment: async (environmentData) => {
         const now = Date.now();
         const environment: Environment = {
@@ -336,7 +319,6 @@ export const useAppStore = create<AppStore>()((set, get) => ({
         });
       },
 
-      // Variables
       addVariable: async (variableData, scope, scopeId) => {
         const variable: Variable = {
           ...variableData,
@@ -349,8 +331,6 @@ export const useAppStore = create<AppStore>()((set, get) => ({
         const state = get();
 
         if (scope === "global") {
-          // Variáveis globais são armazenadas em um ambiente especial ou nas settings
-          // Por enquanto, vamos criar um ambiente "Global" se não existir
           let globalEnv = state.environments.find((e) => e.name === "Global");
           if (!globalEnv) {
             const now = Date.now();
@@ -483,7 +463,6 @@ export const useAppStore = create<AppStore>()((set, get) => ({
         }
       },
 
-      // History
       addHistory: async (historyData) => {
         const history: RequestHistory = {
           ...historyData,
@@ -492,7 +471,7 @@ export const useAppStore = create<AppStore>()((set, get) => ({
 
         await historyStorage.save(history);
         set((state) => ({
-          history: [history, ...state.history].slice(0, 1000), // Limitar a 1000 entradas
+          history: [history, ...state.history].slice(0, 1000),
         }));
       },
 
@@ -508,7 +487,6 @@ export const useAppStore = create<AppStore>()((set, get) => ({
         return state.history.filter((h) => h.requestId === requestId);
       },
 
-      // Settings
       updateSettings: async (updates) => {
         const state = get();
         const updated: UserSettings = {

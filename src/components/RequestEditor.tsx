@@ -1,8 +1,3 @@
-/**
- * Editor completo de Requests HTTP
- * Suporta headers, body, params, auth, scripts pré/pós-request
- */
-
 import { useEffect, useState } from "react";
 import { Send, Plus, Trash2, Code, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,7 +29,6 @@ export const RequestEditor = ({ requestId, onResponse }: RequestEditorProps) => 
 
   const [isSending, setIsSending] = useState(false);
 
-  // Estados locais para edição
   const [name, setName] = useState(request?.name || "");
   const [method, setMethod] = useState<HttpRequest["method"]>(request?.method || "GET");
   const [url, setUrl] = useState(request?.url || "");
@@ -66,7 +60,6 @@ export const RequestEditor = ({ requestId, onResponse }: RequestEditorProps) => 
     }
   }, [request]);
 
-  // Salva automaticamente após delay
   useEffect(() => {
     if (!request) return;
 
@@ -137,7 +130,6 @@ export const RequestEditor = ({ requestId, onResponse }: RequestEditorProps) => 
         environments
       );
 
-      // Salva no histórico
       await useAppStore.getState().addHistory({
         requestId: updatedRequest.id,
         response,

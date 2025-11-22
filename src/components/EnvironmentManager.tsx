@@ -1,8 +1,3 @@
-/**
- * Gerenciador de Ambientes
- * Permite criar, editar e gerenciar variáveis de ambiente
- */
-
 import { useState } from "react";
 import { Globe, Plus, Trash2, Edit, Check, X } from "lucide-react";
 import {

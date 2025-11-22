@@ -1,14 +1,8 @@
-/**
- * Sistema de persistência usando IndexedDB
- * Armazena todos os dados do Hookline localmente no navegador
- */
-
 import { AppState, HttpRequest, Collection, Environment, RequestHistory, UserSettings } from "@/types";
 
 const DB_NAME = "hookline_db";
 const DB_VERSION = 1;
 
-// Stores do IndexedDB
 const STORES = {
   REQUESTS: "requests",
   COLLECTIONS: "collections",
@@ -17,9 +11,6 @@ const STORES = {
   SETTINGS: "settings",
 } as const;
 
-/**
- * Abre conexão com o IndexedDB
- */
 function openDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
@@ -30,31 +21,26 @@ function openDB(): Promise<IDBDatabase> {
     request.onupgradeneeded = (event) => {
       const db = (event.target as IDBOpenDBRequest).result;
 
-      // Store de requests
       if (!db.objectStoreNames.contains(STORES.REQUESTS)) {
         const requestStore = db.createObjectStore(STORES.REQUESTS, { keyPath: "id" });
         requestStore.createIndex("collectionId", "collectionId", { unique: false });
       }
 
-      // Store de coleções
       if (!db.objectStoreNames.contains(STORES.COLLECTIONS)) {
         const collectionStore = db.createObjectStore(STORES.COLLECTIONS, { keyPath: "id" });
         collectionStore.createIndex("parentId", "parentId", { unique: false });
       }
 
-      // Store de ambientes
       if (!db.objectStoreNames.contains(STORES.ENVIRONMENTS)) {
         db.createObjectStore(STORES.ENVIRONMENTS, { keyPath: "id" });
       }
 
-      // Store de histórico
       if (!db.objectStoreNames.contains(STORES.HISTORY)) {
         const historyStore = db.createObjectStore(STORES.HISTORY, { keyPath: "id" });
         historyStore.createIndex("requestId", "requestId", { unique: false });
         historyStore.createIndex("executedAt", "executedAt", { unique: false });
       }
 
-      // Store de configurações
       if (!db.objectStoreNames.contains(STORES.SETTINGS)) {
         db.createObjectStore(STORES.SETTINGS, { keyPath: "id" });
       }
@@ -62,9 +48,6 @@ function openDB(): Promise<IDBDatabase> {
   });
 }
 
-/**
- * Operações genéricas para qualquer store
- */
 function getAll<T>(storeName: string): Promise<T[]> {
   return openDB().then((db) => {
     return new Promise<T[]>((resolve, reject) => {
@@ -158,7 +141,6 @@ function getByIndex<T>(storeName: string, indexName: string, value: string): Pro
   });
 }
 
-// API específica para Requests
 export const requestStorage = {
   getAll: () => getAll<HttpRequest>(STORES.REQUESTS),
   get: (id: string) => get<HttpRequest>(STORES.REQUESTS, id),
@@ -168,7 +150,6 @@ export const requestStorage = {
   getByCollection: (collectionId: string) => getByIndex<HttpRequest>(STORES.REQUESTS, "collectionId", collectionId),
 };
 
-// API específica para Collections
 export const collectionStorage = {
   getAll: () => getAll<Collection>(STORES.COLLECTIONS),
   get: (id: string) => get<Collection>(STORES.COLLECTIONS, id),
@@ -178,7 +159,6 @@ export const collectionStorage = {
   getByParent: (parentId: string) => getByIndex<Collection>(STORES.COLLECTIONS, "parentId", parentId),
 };
 
-// API específica para Environments
 export const environmentStorage = {
   getAll: () => getAll<Environment>(STORES.ENVIRONMENTS),
   get: (id: string) => get<Environment>(STORES.ENVIRONMENTS, id),
@@ -187,7 +167,6 @@ export const environmentStorage = {
   remove: (id: string) => remove(STORES.ENVIRONMENTS, id),
 };
 
-// API específica para History
 export const historyStorage = {
   getAll: () => getAll<RequestHistory>(STORES.HISTORY),
   get: (id: string) => get<RequestHistory>(STORES.HISTORY, id),
@@ -201,7 +180,6 @@ export const historyStorage = {
   },
 };
 
-// API específica para Settings
 export const settingsStorage = {
   get: async (): Promise<UserSettings | undefined> => {
     const result = await get<UserSettings & { id: string }>(STORES.SETTINGS, "default");
@@ -212,9 +190,6 @@ export const settingsStorage = {
   },
 };
 
-/**
- * Exporta todos os dados para JSON
- */
 export async function exportData(): Promise<AppState> {
   const [requests, collections, environments, history, settings] = await Promise.all([
     requestStorage.getAll(),
@@ -234,9 +209,6 @@ export async function exportData(): Promise<AppState> {
   };
 }
 
-/**
- * Importa dados de JSON
- */
 export async function importData(data: Partial<AppState>): Promise<void> {
   const promises: Promise<void>[] = [];
 
@@ -263,9 +235,6 @@ export async function importData(data: Partial<AppState>): Promise<void> {
   await Promise.all(promises);
 }
 
-/**
- * Limpa todos os dados
- */
 export async function clearAllData(): Promise<void> {
   const db = await openDB();
   const transaction = db.transaction(
@@ -302,9 +271,6 @@ export async function clearAllData(): Promise<void> {
   ]);
 }
 
-/**
- * Retorna configurações padrão
- */
 export function getDefaultSettings(): UserSettings {
   return {
     theme: "system",

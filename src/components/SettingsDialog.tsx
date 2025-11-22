@@ -1,8 +1,3 @@
-/**
- * Dialog de Configurações do Usuário
- * Gerencia tema, timeout, retries, proxy, etc.
- */
-
 import { useState } from "react";
 import { Settings } from "lucide-react";
 import {

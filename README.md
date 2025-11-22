@@ -224,4 +224,4 @@ Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou pull r
 
 ---
 
-**Desenvolvido com ❤️ usando React, TypeScript e as melhores práticas de desenvolvimento web moderno.**
+**Desenvolvido por Bruno Nascimento**
